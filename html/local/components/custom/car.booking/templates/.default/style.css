@@ -1,0 +1,363 @@
+/* Стили для компонента бронирования автомобилей */
+
+.car-booking-component {
+    max-width: 800px;
+    margin: 20px 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Блок ошибок */
+.car-booking-errors {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.car-booking-errors h3 {
+    color: #721c24;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.car-booking-errors ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+}
+
+.car-booking-errors .error {
+    color: #721c24;
+    margin-bottom: 8px;
+}
+
+/* Блок информации */
+.car-booking-info {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.car-booking-info h2 {
+    color: #155724;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    font-weight: 600;
+}
+
+.booking-period,
+.user-position,
+.available-categories {
+    margin: 12px 0;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(21, 87, 36, 0.1);
+}
+
+.booking-period:last-child,
+.user-position:last-child,
+.available-categories:last-child {
+    border-bottom: none;
+}
+
+/* Список автомобилей */
+.available-cars h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.cars-list {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.car-item {
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 24px;
+    background: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.car-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+}
+
+.car-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.12);
+}
+
+.car-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.car-name {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.25em;
+    font-weight: 600;
+    line-height: 1.3;
+    flex: 1;
+    margin-right: 15px;
+}
+
+.car-category {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,123,255,0.3);
+}
+
+.car-category:before {
+    content: '★';
+    margin-right: 5px;
+}
+
+/* Информация о водителе */
+.driver-info {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.95em;
+    border-left: 4px solid #007bff;
+}
+
+.driver-info strong {
+    color: #495057;
+    font-weight: 600;
+}
+
+.driver-info a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.driver-info a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Кнопки действий */
+.car-actions {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover:before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.4);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+    box-shadow: 0 6px 20px rgba(0,123,255,0.6);
+    transform: translateY(-1px);
+}
+
+/* Блок отсутствия автомобилей */
+.no-cars-available {
+    text-align: center;
+    padding: 60px 30px;
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border: 1px solid #ffeaa7;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+
+.no-cars-available h3 {
+    color: #856404;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.no-cars-available p {
+    color: #856404;
+    margin: 0;
+    font-size: 1.05em;
+    line-height: 1.5;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .car-booking-component {
+        margin: 10px;
+    }
+    
+    .cars-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .car-item {
+        padding: 20px;
+    }
+    
+    .car-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .car-name {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .car-category {
+        align-self: flex-start;
+    }
+    
+    .car-actions {
+        text-align: center;
+    }
+    
+    .btn {
+        padding: 14px 28px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .car-booking-info,
+    .car-booking-errors {
+        padding: 15px;
+        margin: 10px 0;
+    }
+    
+    .car-item {
+        padding: 16px;
+    }
+    
+    .driver-info {
+        padding: 15px;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.car-item {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.car-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.car-item:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.car-item:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+/* Улучшенные состояния кнопок */
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Дополнительные элементы интерфейса */
+.car-booking-component .badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 0.75em;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 12px;
+}
+
+.badge-success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.badge-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+}
+
+.badge-info {
+    color: #0c5460;
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+}
